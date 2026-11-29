@@ -16,14 +16,12 @@
   --hand-l: #e9a35f; /* 왼손 (실험 화면 뼈대와 같은 계열) */
   --hand-r: #e07fc4; /* 오른손 */
   --hand-b: #6fb7b4; /* 양손 */
-  --radius: 14px; /* 카드 · 창 */
-  --r-sm: 8px;
-  --r-md: 10px; /* 버튼 · 입력칸 */
-  --r-lg: 14px;
-  --r-xl: 18px; /* 떠 있는 창 (설정 · 카메라) */
+  --r-sm: 6px; /* 작은 표시 (키, 번호표) */
+  --r-md: 8px; /* 버튼 · 입력칸 */
+  --r-lg: 12px; /* 카드 · 창 */
+  --radius: var(--r-lg);
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --spring: cubic-bezier(.34, 1.56, .64, 1); /* 살짝 튕기는 움직임 */
-  --shadow-float: 0 1px 0 #ffffff08 inset, 0 18px 50px -12px #000c, 0 4px 14px -4px #0008;
+  --shadow-pop: 0 2px 6px #0006, 0 12px 28px -18px #000c; /* 떠 있는 창 (설정 · 카메라) */
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -64,7 +62,7 @@ button, input, select { font: inherit; letter-spacing: inherit; }
   background: var(--surface-3);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
@@ -158,7 +156,7 @@ button, input, select { font: inherit; letter-spacing: inherit; }
   margin: 0 4px;
   background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--r-md);
 }
 .tool {
   position: relative;
@@ -232,7 +230,7 @@ kbd {
   padding: 0 5px;
   border: 1px solid var(--line-strong);
   border-bottom-width: 2px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
   background: var(--surface-2);
   color: var(--text);
   font-size: 11px;
@@ -259,19 +257,19 @@ kbd {
   padding: 0;
   background: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   cursor: pointer;
   box-shadow: 0 0 0 1px var(--line);
   transition: box-shadow .12s;
 }
 .thumb:hover { box-shadow: 0 0 0 1px var(--line-strong); }
 .thumb.sel { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-bg); }
-.thumb canvas { display: block; width: 100%; border-radius: 8px; background: var(--surface-2); }
+.thumb canvas { display: block; width: 100%; border-radius: var(--r-md); background: var(--surface-2); }
 .thumb span {
   position: absolute;
   left: 8px; top: 8px;
   padding: 1px 7px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: #000a;
   color: #fff;
   font-size: 11px;
@@ -332,8 +330,8 @@ kbd {
   gap: 6px;
   padding: 5px 12px 5px 9px;
   border: 1px solid #e5a54b66;
-  border-radius: 999px;
-  background: #16181ce6;
+  border-radius: var(--r-md);
+  background: #1c1e24;
   color: var(--warn);
   font-size: 13px;
   font-weight: 600;
@@ -351,10 +349,9 @@ kbd {
   transform: translate(-50%, 6px);
   padding: 8px 16px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: #16181ce6;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px #0008;
+  border-radius: var(--r-md);
+  background: #1c1e24;
+  box-shadow: 0 2px 6px #0006;
   font-size: 14px;
   font-weight: 500;
   opacity: 0;
@@ -439,7 +436,7 @@ kbd {
   height: 28px;
   padding: 0 10px;
   border: 1px dashed var(--line-strong);
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--muted);
   font-size: 12px;
@@ -454,7 +451,7 @@ kbd {
   width: 30px; height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--faint);
   cursor: pointer;
@@ -474,7 +471,7 @@ kbd {
 .switch .track {
   position: relative;
   width: 32px; height: 18px;
-  border-radius: 999px;
+  border-radius: 999px; /* 스위치는 원래 알약 모양 */
   background: var(--line-strong);
   transition: background .15s;
 }
@@ -495,7 +492,7 @@ kbd {
 /* 인식 표시 */
 .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--line-strong); }
 .dot.on { background: var(--warn); }
-.dot.fire { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 30%, transparent); }
+.dot.fire { background: var(--ok); }
 
 /* 입력칸 */
 select, input[type=text] {
@@ -505,7 +502,7 @@ select, input[type=text] {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line-strong);
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   font-size: 13px;
 }
 select {
@@ -543,7 +540,7 @@ input::placeholder { color: var(--faint); }
   gap: 10px;
   padding: 6px 4px 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--surface-2);
   font-size: 13px;
 }
@@ -559,7 +556,7 @@ input::placeholder { color: var(--faint); }
 /* 민감도 */
 .hold-val {
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--surface-3);
   font-size: 13px;
   font-weight: 600;
@@ -592,7 +589,7 @@ input::placeholder { color: var(--faint); }
   position: fixed;
   right: 16px; bottom: 68px;
   width: 280px;
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--line-strong);
   background: #000;
@@ -619,7 +616,7 @@ input::placeholder { color: var(--faint); }
   width: 26px; height: 24px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--muted);
   font-size: 16px;
@@ -695,7 +692,7 @@ input::placeholder { color: var(--faint); }
 .lab-list li {
   padding: 7px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--surface);
   font-size: 13px;
   color: var(--text);
@@ -713,14 +710,14 @@ input::placeholder { color: var(--faint); }
   max-height: 100%;
   object-fit: contain;
   background: #000;
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   border: 1px solid var(--line);
   transform: scaleX(-1); /* 거울 모드 */
 }
 .lab-fn { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
 .lab-fn b {
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--text);
@@ -728,162 +725,76 @@ input::placeholder { color: var(--faint); }
 }
 .lab-note { margin: 0; text-align: center; font-size: 12px; color: var(--faint); }
 
-/* ================= 다듬기: 모서리 · 그림자 · 움직임 ================= */
+/* ================= 다듬기: 모서리 · 움직임 ================= */
+/* 움직임은 상태가 바뀌었다는 신호일 때만: 색이 바뀌고, 누르면 짧게 눌리고, 창은 나타날 때 한 번 */
 
-/* 버튼: 누르면 살짝 눌리고, 놓으면 튕기듯 돌아옴 */
 .btn {
   border-radius: var(--r-md);
-  transition:
-    background .18s var(--ease),
-    border-color .18s var(--ease),
-    color .18s var(--ease),
-    box-shadow .2s var(--ease),
-    transform .28s var(--spring);
+  transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease);
 }
-.btn:active:not(:disabled) { transform: scale(.95); transition-duration: .08s; }
-.btn.primary { box-shadow: 0 1px 0 #fff6 inset, 0 2px 8px -2px #0008; }
-.btn.primary:hover { transform: translateY(-1px); box-shadow: 0 1px 0 #fff6 inset, 0 8px 22px -8px #ffffffa0; }
-.btn.primary:active:not(:disabled) { transform: translateY(0) scale(.95); }
+.btn:active:not(:disabled) { transform: scale(.97); }
 .btn.ghost:hover { background: #ffffff0d; }
-
-/* 아이콘이 버튼의 뜻대로 살짝 움직임 */
-.btn .ic { transition: transform .32s var(--spring); }
-#nextBtn:hover .ic, #lastBtn:hover .ic { transform: translateX(2px); }
-#prevBtn:hover .ic, #firstBtn:hover .ic { transform: translateX(-2px); }
-#exportBtn:hover .ic, #exportSet:hover .ic { transform: translateY(2px); }
-label.btn:hover .ic { transform: translateY(-1px); }
-#testBtn:hover .ic { transform: rotate(-12deg); }
-#setBtn:hover .ic { transform: scaleX(-1); }
-#undoInk:hover .ic { transform: rotate(-28deg); }
-#overviewBtn:hover .ic, #fsBtn:hover .ic { transform: scale(1.14); }
-#presenterBtn:hover .ic { transform: translateY(-1px); }
 #clearInk:hover { color: var(--danger); }
-#clearInk:hover .ic { transform: rotate(8deg); }
-#drawToggle:hover .ic { transform: rotate(-14deg) translateY(-1px); }
 #drawToggle.on { box-shadow: inset 0 0 0 1px #93a6ff40; }
 
-/* 발표 중: 빨간 버튼의 점이 숨 쉬듯 퍼짐 */
-.btn.present.on { box-shadow: 0 6px 20px -8px #e5484dcc; }
-.btn.present.on::before { animation: rec-pulse 1.8s var(--ease) infinite; }
-@keyframes rec-pulse {
-  0% { box-shadow: 0 0 0 0 #ffffffb0; }
-  70% { box-shadow: 0 0 0 7px #ffffff00; }
-  100% { box-shadow: 0 0 0 0 #ffffff00; }
-}
-
-/* 발표 시간이 가는 중이면 앞에 작은 점 */
-.btn.timer.running::before {
-  content: "";
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--ok);
-  animation: blink 2s ease-in-out infinite;
-}
-@keyframes blink { 50% { opacity: .25; } }
-
-/* 펜 색: 올리면 커지고, 고른 색은 고리가 부드럽게 생김 */
-.swatches { border-radius: 999px; transition: border-color .2s var(--ease); }
+/* 펜 색: 고른 색만 고리로 표시 */
+.swatches { transition: border-color .15s var(--ease); }
 .swatches:hover { border-color: var(--line-strong); }
-.tool { transition: transform .3s var(--spring), box-shadow .2s var(--ease); }
-.tool:hover { transform: scale(1.18); }
-.tool:active { transform: scale(.88); transition-duration: .08s; }
-.tool.sel { transform: scale(1.06); }
+.tool { transition: box-shadow .15s var(--ease), transform .1s var(--ease); }
+.tool:active { transform: scale(.92); }
 
-/* 위 · 아래 막대 */
-#bar, #dock { background: linear-gradient(var(--surface), #121318); }
+/* 슬라이드: 어두운 바탕과는 가는 테두리로만 나눔 */
+#sheet { border-radius: var(--r-sm); overflow: hidden; box-shadow: 0 0 0 1px #ffffff12; }
 
-/* 슬라이드 */
-#sheet { border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff0a, 0 20px 60px -10px #000d; }
-
-/* 빈 화면: 아래에서 떠오르며 나타남 */
-#drop { animation: rise .5s var(--ease) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-#drop label.btn { height: 38px; padding: 0 18px; border-radius: var(--r-lg); }
-kbd { border-radius: 6px; }
+@keyframes fade { from { opacity: 0; } }
+#drop { animation: fade .25s var(--ease) both; }
+#drop label.btn { height: 38px; padding: 0 18px; }
 
 /* 목록 보기 */
-#stage.overview #grid { animation: fade .22s var(--ease); }
-@keyframes fade { from { opacity: 0; } }
-.thumb { border-radius: var(--r-lg); transition: box-shadow .2s var(--ease), transform .3s var(--spring); }
-.thumb:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line-strong), 0 14px 30px -12px #000d; }
-.thumb.sel { transform: translateY(-3px); }
+#stage.overview #grid { animation: fade .15s var(--ease); }
+.thumb { transition: box-shadow .15s var(--ease); }
 .thumb canvas { border-radius: var(--r-lg); }
-.thumb span { border-radius: 7px; backdrop-filter: blur(6px); }
 
-/* 알림: 살짝 튀어 오르며 나타남 */
-#toast {
-  border-color: #ffffff14;
-  background: #1a1c22e0;
-  backdrop-filter: blur(12px) saturate(1.2);
-  transform: translate(-50%, 10px) scale(.94);
-  transition: opacity .2s var(--ease), transform .35s var(--spring);
-}
-#toast.show { transform: translate(-50%, 0) scale(1); }
+/* 알림: 아래에서 조금 올라오며 나타남 */
+#toast { transition: opacity .18s var(--ease), transform .18s var(--ease); }
 
-/* 동작 인식 멈춤 표시 */
-#pauseBadge { backdrop-filter: blur(10px); animation: drop-in .35s var(--spring); }
-@keyframes drop-in { from { opacity: 0; transform: translateY(-8px) scale(.95); } }
-
-/* 설정 창: 떠 있는 판으로, 옆에서 미끄러져 들어옴 */
+/* 설정 창: 떠 있는 판, 옆에서 들어옴 */
 #settings {
   left: 10px; top: 10px; bottom: 10px;
   width: min(560px, calc(100vw - 20px));
   border: 1px solid var(--line);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-pop);
 }
-#settings:not([hidden]) { animation: slide-in .32s var(--ease); }
-@keyframes slide-in { from { opacity: 0; transform: translateX(-18px); } }
-.apply-bar { background: #14151af2; backdrop-filter: blur(8px); }
+#settings:not([hidden]) { animation: slide-in .2s var(--ease); }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-12px); } }
 
-.map-block { transition: border-color .2s var(--ease), background .2s var(--ease), opacity .2s var(--ease); }
+.map-block { transition: border-color .15s var(--ease), background .15s var(--ease), opacity .15s var(--ease); }
 .map-block:hover { border-color: var(--line-strong); }
-.map-block.off:hover { border-color: var(--line-strong); }
-.add-alt { border-radius: 9px; transition: color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease), transform .28s var(--spring); }
+.add-alt { transition: color .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease); }
 .add-alt:hover { background: #ffffff08; }
-.add-alt:active { transform: scale(.96); }
-.add-alt:hover .ic { transform: rotate(90deg); }
-.add-alt .ic { transition: transform .35s var(--spring); }
-.icon-btn { border-radius: 9px; transition: background .18s var(--ease), color .18s var(--ease), transform .28s var(--spring); }
-.icon-btn:active:not(.lone) { transform: scale(.9); }
+.icon-btn { transition: background .15s var(--ease), color .15s var(--ease); }
 
-select, input[type=text] {
-  border-radius: 9px;
-  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
-}
+select, input[type=text] { transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
 select:focus, input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); outline: none; }
 
-/* 켜기/끄기 스위치: 동그라미가 튕기듯 넘어감 */
-.switch .track { transition: background .2s var(--ease); }
-.switch .track::after { transition: transform .32s var(--spring), width .2s var(--ease); box-shadow: 0 1px 3px #0006; }
-.switch:active .track::after { width: 18px; }
-.switch input:checked + .track { background: var(--ok); }
-.switch:active input:checked + .track::after { transform: translateX(10px); }
+.switch .track { transition: background .15s var(--ease); }
+.switch .track::after { transition: transform .15s var(--ease); box-shadow: 0 1px 2px #0006; }
 
-/* 인식 표시 점 */
-.dot { transition: background .15s var(--ease), box-shadow .2s var(--ease), transform .3s var(--spring); }
-.dot.fire { transform: scale(1.3); }
-
-#customList li { border-radius: var(--r-md); }
-.hold-val { border-radius: 7px; }
+.dot { transition: background .15s var(--ease); }
 .hold-row input { cursor: pointer; }
 
-/* 카메라 창: 가볍게 튀어나옴 */
-#cam { border-radius: var(--r-xl); border-color: var(--line); box-shadow: var(--shadow-float); }
-#cam:not([hidden]) { animation: pop .3s var(--spring); }
-@keyframes pop { from { opacity: 0; transform: scale(.94); } }
-#camBar { transition: background .25s var(--ease); }
-.cam-btn { border-radius: 7px; transition: background .15s var(--ease), color .15s var(--ease), transform .28s var(--spring); }
-.cam-btn:active { transform: scale(.88); }
+/* 카메라 창 */
+#cam { border-radius: var(--r-lg); border-color: var(--line); box-shadow: var(--shadow-pop); }
+#cam:not([hidden]) { animation: fade .15s var(--ease); }
+#camBar { transition: background .15s var(--ease); }
+.cam-btn { transition: background .15s var(--ease), color .15s var(--ease); }
 
 /* 동작 실험하기 */
-#lab:not([hidden]) { animation: fade .25s var(--ease); }
-.lab-list li { border-radius: var(--r-md); transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .3s var(--spring); }
-.lab-list li.on { transform: scale(1.03); box-shadow: 0 6px 18px -8px #4cc38acc; }
-.lab-text { transition: color .2s var(--ease); }
-#labCanvas { border-radius: var(--r-xl); }
-.lab-fn b { transition: background .2s var(--ease); }
+#lab:not([hidden]) { animation: fade .15s var(--ease); }
+.lab-list li { transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); }
+#labCanvas { border-radius: var(--r-lg); }
 
 /* 움직임을 줄이도록 설정한 사람에게는 움직임을 빼고 보여줌 */
 @media (prefers-reduced-motion: reduce) {

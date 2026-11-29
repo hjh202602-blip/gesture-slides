@@ -149,13 +149,13 @@ function next() {
   if (overview) return moveSelection(1);
   if (current >= slides.length - 1) return toast("마지막 슬라이드");
   go(current + 1);
-  toast("다음 ▶");
+  toast(`다음 · ${current + 1} / ${slides.length}`);
 }
 function prev() {
   if (overview) return moveSelection(-1);
   if (current <= 0) return toast("첫 슬라이드");
   go(current - 1);
-  toast("◀ 이전");
+  toast(`이전 · ${current + 1} / ${slides.length}`);
 }
 function first() {
   if (!slides.length) return;
